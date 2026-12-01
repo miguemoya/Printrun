@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="430" viewBox="0 0 440 430">
+<rect width="440" height="430" fill="#FAFAFA"/>
+<text x="16" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#202326">Panel izquierdo — Fase 2 (maqueta)</text>
+<text x="16" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#202326">Movimiento</text><line x1="112" y1="48" x2="424" y2="48" stroke="#B9BDC1" stroke-width="1"/>
+<circle cx="58" cy="100" r="26" fill="none" stroke="#B9BDC1"/><circle cx="130" cy="100" r="26" fill="none" stroke="#B9BDC1"/><circle cx="94" cy="64" r="26" fill="none" stroke="#B9BDC1"/><circle cx="94" cy="136" r="26" fill="none" stroke="#B9BDC1"/><circle cx="94" cy="100" r="32" fill="none" stroke="#9AA0A5" stroke-width="2"/><text x="88" y="104" font-family="Arial" font-size="13" fill="#666">Y</text><text x="138" y="104" font-family="Arial" font-size="13" fill="#666">X</text>
+<rect x="180" y="78" width="92" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="188" y="93" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#202326">Motor off</text>
+<rect x="180" y="110" width="82" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="186" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">XY mm/min</text>
+<rect x="270" y="110" width="82" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="276" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">Z mm/min</text>
+<text x="16" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#202326">Temperatura</text><line x1="112" y1="182" x2="424" y2="182" stroke="#B9BDC1" stroke-width="1"/>
+<rect x="16" y="198" width="58" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="22" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">Heat:</text>
+<rect x="82" y="198" width="44" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="90" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#202326">Off</text>
+<rect x="134" y="198" width="112" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="140" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">215 (PLA)</text>
+<rect x="254" y="198" width="44" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="262" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#202326">Set</text>
+<rect x="16" y="228" width="58" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="22" y="243" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">Bed:</text>
+<rect x="82" y="228" width="44" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="90" y="243" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#202326">Off</text>
+<rect x="134" y="228" width="112" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="140" y="243" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">60 (PLA)</text>
+<rect x="254" y="228" width="44" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="262" y="243" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#202326">Set</text>
+<rect x="16" y="260" width="282" height="14" rx="3" fill="#F5D7D7"/><text x="24" y="271" font-size="10" fill="#7A4A4A" font-family="Segoe UI, Arial">Heater gauge ▮▮▮▮▯▯</text>
+<rect x="16" y="280" width="282" height="14" rx="3" fill="#D7E6F5"/><text x="24" y="291" font-size="10" fill="#4A5F7A" font-family="Segoe UI, Arial">Bed gauge ▮▮▮▯▯▯</text>
+<text x="16" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#202326">Extrusión</text><line x1="112" y1="322" x2="424" y2="322" stroke="#B9BDC1" stroke-width="1"/>
+<rect x="16" y="338" width="92" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="24" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#202326">Extrude</text>
+<rect x="116" y="338" width="92" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="124" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#202326">Reverse</text>
+<rect x="216" y="338" width="76" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="222" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">Length mm</text>
+<rect x="300" y="338" width="76" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="306" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">Speed</text>
+<rect x="16" y="368" width="360" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="22" y="383" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">Print speed slider ————————————— 100 %</text>
+<rect x="16" y="398" width="360" height="22" rx="3" fill="#FFFFFF" stroke="#B9BDC1"/><text x="22" y="413" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#666666">Print flow slider ————————————— 100 %</text>
+</svg>
