@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="icon" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="52" y="10" width="9" height="30" rx="4" style="fill: #202326;"/>
+  <rect x="67" y="10" width="9" height="30" rx="4" style="fill: #202326;"/>
+  <path d="M44 40h40a10 10 0 0 1 10 10v14a24 24 0 0 1-24 24h-12a24 24 0 0 1-24-24V50a10 10 0 0 1 10-10Z" style="fill: #202326;"/>
+  <path d="M64 88v14a16 16 0 0 0 16 16h6" style="fill: none; stroke: #202326;" stroke-width="9" stroke-linecap="round"/>
+</svg>
