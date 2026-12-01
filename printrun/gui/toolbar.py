@@ -15,7 +15,12 @@
 
 import wx
 
-from .utils import make_autosize_button
+from .utils import make_autosize_button, set_button_bitmap
+
+
+def sync_pause_bitmap(event):
+    button = event.GetEventObject()
+    set_button_bitmap(button, "play" if button.GetLabelText() == _("Resume") else "pause")
 
 def MainToolbar(root, parentpanel = None, use_wrapsizer = False):
     if not parentpanel: parentpanel = root.panel
@@ -57,18 +62,22 @@ def MainToolbar(root, parentpanel = None, use_wrapsizer = False):
         root.statefulControls.append(root.connectbtn)
     else:
         root.connectbtn.Reparent(parentpanel)
+    set_button_bitmap(root.connectbtn, "connect")
     self.Add(root.connectbtn)
     if not hasattr(root, "resetbtn"):
         root.resetbtn = make_autosize_button(parentpanel, _("Reset"), root.reset, _("Reset the printer"))
         root.statefulControls.append(root.resetbtn)
     else:
         root.resetbtn.Reparent(parentpanel)
+    set_button_bitmap(root.resetbtn, "reset")
     self.Add(root.resetbtn)
 
     self.AddStretchSpacer(prop = 1)
 
     root.loadbtn = make_autosize_button(parentpanel, _("Load file"), root.loadfile, _("Load a 3D model file"), self)
+    set_button_bitmap(root.loadbtn, "load")
     root.sdbtn = make_autosize_button(parentpanel, _("SD"), root.sdmenu, _("SD Card Printing"), self)
+    set_button_bitmap(root.sdbtn, "sd")
     root.sdbtn.Reparent(parentpanel)
     root.printerControls.append(root.sdbtn)
     if not hasattr(root, "printbtn"):
@@ -76,14 +85,18 @@ def MainToolbar(root, parentpanel = None, use_wrapsizer = False):
         root.statefulControls.append(root.printbtn)
     else:
         root.printbtn.Reparent(parentpanel)
+    set_button_bitmap(root.printbtn, "print")
     self.Add(root.printbtn)
     if not hasattr(root, "pausebtn"):
         root.pausebtn = make_autosize_button(parentpanel, _("Pause"), root.pause, _("Pause Current Print"))
         root.statefulControls.append(root.pausebtn)
     else:
         root.pausebtn.Reparent(parentpanel)
+    root.pausebtn.Bind(wx.EVT_UPDATE_UI, sync_pause_bitmap)
+    set_button_bitmap(root.pausebtn, "pause")
     self.Add(root.pausebtn)
     root.offbtn = make_autosize_button(parentpanel, _("Off"), root.off, _("Turn printer off"), self)
+    set_button_bitmap(root.offbtn, "off")
     root.printerControls.append(root.offbtn)
 
     self.AddStretchSpacer(prop = 4)

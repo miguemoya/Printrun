@@ -27,6 +27,7 @@ from printrun.utils import install_locale
 install_locale('pronterface')
 
 from .controls import ControlsSizer, add_extra_controls
+from .utils import set_button_bitmap
 from .viz import VizPane
 from .log import LogPane
 from .toolbar import MainToolbar
@@ -42,7 +43,10 @@ class ToggleablePane(wx.BoxSizer):
         self.parentpanel = parentpanel
         self.parentsizers = parentsizers
         self.panepanel = root.newPanel(parentpanel)
-        self.button = wx.Button(parentpanel, -1, label, size = (35, 18), style = wx.BU_EXACTFIT)
+        self.icon_shown = "chevron_left" if label == "<" else "chevron_right"
+        self.icon_hidden = "chevron_right" if label == "<" else "chevron_left"
+        self.button = wx.Button(parentpanel, -1, style = wx.BU_EXACTFIT)
+        set_button_bitmap(self.button, self.icon_shown)
         self.button.Bind(wx.EVT_BUTTON, self.toggle)
 
     def toggle(self, event):
@@ -53,7 +57,7 @@ class ToggleablePane(wx.BoxSizer):
             self.Show(self.panepanel)
             self.on_show()
         self.visible = not self.visible
-        self.button.SetLabel(">" if self.button.GetLabel() == "<" else "<")
+        set_button_bitmap(self.button, self.icon_shown if self.visible else self.icon_hidden)
 
 class LeftPaneToggleable(ToggleablePane):
     def __init__(self, root, parentpanel, parentsizers):

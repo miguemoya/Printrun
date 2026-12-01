@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="icon" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <path d="M42 14h44v20H42z" style="fill: #202326;"/>
+  <path d="M24 42h80a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10h-8V70a6 6 0 0 0-6-6H38a6 6 0 0 0-6 6v20h-8a10 10 0 0 1-10-10V52a10 10 0 0 1 10-10Z" style="fill: #202326;"/>
+  <path d="M42 72h44v42H42z" style="fill: #202326;"/>
+</svg>

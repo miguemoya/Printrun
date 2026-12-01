@@ -67,6 +67,20 @@ def get_scaled_icon(iconname: str, width: int, window: wx.Window,
     return wx.Icon(ic_bmp)
 
 
+def set_button_bitmap(button: wx.Button, iconname: str):
+    """
+    Attach a toolbar icon to a button while keeping its label.
+    Does nothing if the icon cannot be found or is already set.
+    """
+    if getattr(button, "_iconname", None) == iconname:
+        return
+    bundle = toolbaricon(iconname)
+    if not bundle.IsOk():
+        return
+    button._iconname = iconname
+    button.SetBitmap(bundle)
+
+
 def get_iconbundle(iconname: str) -> wx.IconBundle:
     """
     Get a IconBundle of an application-icon with the specified name.
