@@ -36,19 +36,28 @@ class XYZControlsSizer(wx.GridBagSizer):
 
 def add_extra_controls(self, root, parentpanel, extra_buttons = None, mini_mode = False):
     standalone_mode = extra_buttons is not None
-    base_line = 1 if standalone_mode else 2
+    if standalone_mode:
+        base_line = 1
+    elif mini_mode:
+        base_line = 2
+    else:
+        base_line = 4
 
     if standalone_mode:
         gauges_base_line = base_line + 10
     elif mini_mode and root.display_graph:
         gauges_base_line = base_line + 7
-    else:
+    elif mini_mode:
         gauges_base_line = base_line + 6
+    else:
+        gauges_base_line = base_line + 7
     tempdisp_line = gauges_base_line + (2 if root.display_gauges else 0)
     if mini_mode and root.display_graph:
         e_base_line = base_line + 3
-    else:
+    elif standalone_mode:
         e_base_line = base_line + 2
+    else:
+        e_base_line = base_line + 3
 
     pos_mapping = {
         "htemp_label": (base_line + 0, 0),
@@ -382,14 +391,33 @@ class ControlsSizer(wx.GridBagSizer):
         else: self.make_standard(root, parentpanel, standalone_mode)
 
     def make_standard(self, root, parentpanel, standalone_mode):
+        if not standalone_mode:
+            self.SetVGap(2)
+
+        def section_header(text, row):
+            headerpanel = root.newPanel(parentpanel)
+            headersizer = wx.BoxSizer(wx.HORIZONTAL)
+            label = wx.StaticText(headerpanel, -1, text)
+            font = label.GetFont()
+            font.SetWeight(wx.FONTWEIGHT_BOLD)
+            label.SetFont(font)
+            headersizer.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
+            headersizer.Add(wx.StaticLine(headerpanel), 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, 8)
+            headerpanel.SetSizer(headersizer)
+            self.Add(headerpanel, pos = (row, 0), span = (1, 5), flag = wx.EXPAND)
+
+        if not standalone_mode:
+            section_header(_("Movement"), 0)
         lltspanel = root.newPanel(parentpanel)
         llts = wx.BoxSizer(wx.HORIZONTAL)
         lltspanel.SetSizer(llts)
-        self.Add(lltspanel, pos = (0, 0), span = (1, 6))
+        self.Add(lltspanel, pos = (1 if not standalone_mode else 0, 0), span = (1, 6))
         xyzpanel = root.newPanel(parentpanel)
         self.xyzsizer = XYZControlsSizer(root, xyzpanel)
         xyzpanel.SetSizer(self.xyzsizer)
-        self.Add(xyzpanel, pos = (1, 0), span = (1, 6), flag = wx.ALIGN_CENTER)
+        self.Add(xyzpanel, pos = (2 if not standalone_mode else 1, 0), span = (1, 6), flag = wx.ALIGN_CENTER)
+        if not standalone_mode:
+            section_header(_("Temperature"), 3)
 
         self.extra_buttons = {}
         pos_mapping = {"extrude": (4, 0),
@@ -427,6 +455,7 @@ class ControlsSizer(wx.GridBagSizer):
         root.zfeedc.SetForegroundColour("black")
 
         if not standalone_mode:
+            section_header(_("Extrusion"), 6)
             add_extra_controls(self, root, parentpanel, None)
 
     def make_mini(self, root, parentpanel):
